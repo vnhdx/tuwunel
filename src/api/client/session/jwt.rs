@@ -77,6 +77,9 @@ fn init_verifier(config: &JwtConfig) -> Result<DecodingKey> {
 		| "ECDSA" => DecodingKey::from_ec_pem(key.as_bytes())
 			.map_err(|e| err!(Config("jwt.key", "JWT key is not valid PEM: {e}")))?,
 
+		| "EdDSA" => DecodingKey::from_ed_pem(key.as_bytes())
+			.map_err(|e| err!(Config("jwt.key", "JWT key is not valid PEM: {e}")))?,
+
 		| _ => return Err!(Config("jwt.format", "Key format {format:?} is not supported.")),
 	})
 }
